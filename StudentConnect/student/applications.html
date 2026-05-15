@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications | StudentConnect</title>
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="sidebar-brand">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>StudentConnect</span>
+                </a>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="profile.html" class="menu-item">
+                    <i class="fas fa-user"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="jobs.html" class="menu-item">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Browse Jobs</span>
+                </a>
+                <a href="applications.html" class="menu-item active">
+                    <i class="fas fa-file-alt"></i>
+                    <span>My Applications</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-bell"></i>
+                    <span>Notifications</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <div class="topbar">
+                <div class="topbar-left">
+                    <h1>My Applications</h1>
+                </div>
+                <div class="topbar-right">
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div id="user-info"></div>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon primary">
+                            <i class="fas fa-paper-plane"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalApps">0</h3>
+                            <p>Total Applications</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon warning">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="pendingApps">0</h3>
+                            <p>Pending</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon success">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="shortlistedApps">0</h3>
+                            <p>Shortlisted</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon danger">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="rejectedApps">0</h3>
+                            <p>Rejected</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="card">
+                    <div class="application-tabs">
+                        <button class="tab-btn active" onclick="filterApplications('all')">
+                            All Applications
+                        </button>
+                        <button class="tab-btn" onclick="filterApplications('pending')">
+                            Pending
+                        </button>
+                        <button class="tab-btn" onclick="filterApplications('shortlisted')">
+                            Shortlisted
+                        </button>
+                        <button class="tab-btn" onclick="filterApplications('rejected')">
+                            Rejected
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Applications List -->
+                <div id="applicationsList">
+                    <!-- Applications will be loaded here -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="empty-state" style="display: none;">
+                    <i class="fas fa-inbox"></i>
+                    <h3>No applications yet</h3>
+                    <p>Start applying for jobs to see your applications here</p>
+                    <a href="jobs.html" class="btn btn-primary">
+                        <i class="fas fa-search"></i> Browse Jobs
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../assets/js/auth.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Require authentication
+        auth.requireAuth('student');
+
+        let allApplications = [];
+        let currentFilter = 'all';
+
+        // Load applications
+        function loadApplications() {
+            const applications = JSON.parse(localStorage.getItem('applications') || '[]');
+            allApplications = applications.filter(app => app.studentId === auth.currentUser.id);
+            
+            updateStats();
+            displayApplications(currentFilter);
+        }
+
+        // Update statistics
+        function updateStats() {
+            const total = allApplications.length;
+            const pending = allApplications.filter(app => app.status === 'pending').length;
+            const shortlisted = allApplications.filter(app => app.status === 'shortlisted').length;
+            const rejected = allApplications.filter(app => app.status === 'rejected').length;
+
+            document.getElementById('totalApps').textContent = total;
+            document.getElementById('pendingApps').textContent = pending;
+            document.getElementById('shortlistedApps').textContent = shortlisted;
+            document.getElementById('rejectedApps').textContent = rejected;
+        }
+
+        // Filter applications
+        function filterApplications(filter) {
+            currentFilter = filter;
+            
+            // Update active tab
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            displayApplications(filter);
+        }
+
+        // Display applications
+        function displayApplications(filter) {
+            const container = document.getElementById('applicationsList');
+            const emptyState = document.getElementById('emptyState');
+
+            let filtered = allApplications;
+            if (filter !== 'all') {
+                filtered = allApplications.filter(app => app.status === filter);
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                emptyState.style.display = 'flex';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            container.innerHTML = filtered.map(app => `
+                <div class="card application-card">
+                    <div class="application-header">
+                        <div class="application-info">
+                            <h3>${app.jobTitle}</h3>
+                            <p class="company-name">
+                                <i class="fas fa-building"></i> ${app.companyName}
+                            </p>
+                        </div>
+                        <span class="badge badge-${getStatusClass(app.status)}">
+                            ${app.status.charAt(0).toUpperCase() + app.status.slice(1)}
+                        </span>
+                    </div>
+                    <div class="application-details">
+                        <div class="detail-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Applied on ${formatDate(app.appliedDate)}</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>CV: ${app.cv.name}</span>
+                        </div>
+                    </div>
+                    <div class="application-actions">
+                        <button class="btn btn-secondary btn-sm" onclick="viewCV('${app.id}')">
+                            <i class="fas fa-eye"></i> View CV
+                        </button>
+                        <button class="btn btn-danger btn-sm" onclick="withdrawApplication('${app.id}')">
+                            <i class="fas fa-times"></i> Withdraw
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Get status class
+        function getStatusClass(status) {
+            switch(status) {
+                case 'pending': return 'warning';
+                case 'shortlisted': return 'success';
+                case 'rejected': return 'danger';
+                default: return 'primary';
+            }
+        }
+
+        // View CV
+        function viewCV(appId) {
+            const app = allApplications.find(a => a.id === appId);
+            if (app && app.cv) {
+                // Open CV in new window
+                const win = window.open('', '_blank');
+                win.document.write(`
+                    <html>
+                        <head>
+                            <title>${app.cv.name}</title>
+                            <style>
+                                body { margin: 0; padding: 20px; font-family: Arial, sans-serif; }
+                                .header { background: #1e3a8a; color: white; padding: 20px; margin: -20px -20px 20px; }
+                                .info { margin: 20px 0; }
+                                .info p { margin: 5px 0; }
+                            </style>
+                        </head>
+                        <body>
+                            <div class="header">
+                                <h1>${app.cv.name}</h1>
+                            </div>
+                            <div class="info">
+                                <p><strong>Applicant:</strong> ${app.studentName}</p>
+                                <p><strong>Email:</strong> ${app.studentEmail}</p>
+                                <p><strong>Applied For:</strong> ${app.jobTitle}</p>
+                                <p><strong>Company:</strong> ${app.companyName}</p>
+                                <p><strong>Upload Date:</strong> ${formatDate(app.cv.uploadDate)}</p>
+                                <p><strong>File Size:</strong> ${(app.cv.size / 1024).toFixed(2)} KB</p>
+                            </div>
+                            <hr>
+                            <p><em>CV preview would be displayed here in production environment</em></p>
+                        </body>
+                    </html>
+                `);
+            }
+        }
+
+        // Withdraw application
+        function withdrawApplication(appId) {
+            if (confirm('Are you sure you want to withdraw this application?')) {
+                const applications = JSON.parse(localStorage.getItem('applications') || '[]');
+                const updatedApplications = applications.filter(app => app.id !== appId);
+                localStorage.setItem('applications', JSON.stringify(updatedApplications));
+                
+                alert('Application withdrawn successfully');
+                loadApplications();
+            }
+        }
+
+        // Format date
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric' 
+            });
+        }
+
+        // Initialize
+        loadApplications();
+    </script>
+</body>
+</html>

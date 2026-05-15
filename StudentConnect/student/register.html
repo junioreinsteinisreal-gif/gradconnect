@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration | StudentConnect</title>
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-left">
+            <div class="auth-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <h2>StudentConnect</h2>
+            </div>
+            <h1>Join StudentConnect</h1>
+            <p>Create your verified student profile and unlock career opportunities</p>
+            <div class="auth-features">
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>University Verification</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Access to Top Employers</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Career Development Tools</span>
+                </div>
+            </div>
+        </div>
+        <div class="auth-right">
+            <div class="auth-card" style="max-width: 600px;">
+                <h2>Student Registration</h2>
+                <p class="auth-subtitle">Fill in your details to create an account</p>
+                
+                <form id="registerForm" class="auth-form">
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">University Email *</label>
+                        <input type="email" id="email" class="form-control" placeholder="your.email@university.edu" required>
+                        <small>Use your official university email address</small>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="password">Password *</label>
+                            <input type="password" id="password" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm Password *</label>
+                            <input type="password" id="confirmPassword" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="university">University *</label>
+                        <select id="university" class="form-control" required>
+                            <option value="">Select your university</option>
+                            <option value="University of Ghana">University of Ghana</option>
+                            <option value="KNUST">Kwame Nkrumah University of Science and Technology</option>
+                            <option value="University of Cape Coast">University of Cape Coast</option>
+                            <option value="Ashesi University">Ashesi University</option>
+                        </select>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="major">Major/Program *</label>
+                            <input type="text" id="major" class="form-control" placeholder="e.g., Computer Science" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="level">Current Level *</label>
+                            <select id="level" class="form-control" required>
+                                <option value="">Select level</option>
+                                <option value="Level 100">Level 100</option>
+                                <option value="Level 200">Level 200</option>
+                                <option value="Level 300">Level 300</option>
+                                <option value="Level 400">Level 400</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="gpa">Current GPA *</label>
+                            <input type="text" id="gpa" class="form-control" placeholder="e.g., 3.5" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="+233 XX XXX XXXX" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="residence">Current Residence *</label>
+                        <input type="text" id="residence" class="form-control" placeholder="City, Country" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="skills">Skills (comma-separated)</label>
+                        <input type="text" id="skills" class="form-control" placeholder="e.g., JavaScript, Python, Communication">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="terms" required>
+                            I agree to the Terms of Service and Privacy Policy
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                </form>
+
+                <div class="auth-divider">
+                    <span>Already have an account?</span>
+                </div>
+
+                <a href="index.html" class="btn btn-outline btn-block">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </a>
+
+                <div class="auth-footer">
+                    <a href="../index.html"><i class="fas fa-home"></i> Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/auth.js"></script>
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+
+            const studentData = {
+                name: document.getElementById('firstName').value + ' ' + document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                password: password,
+                university: document.getElementById('university').value,
+                major: document.getElementById('major').value,
+                level: document.getElementById('level').value,
+                gpa: document.getElementById('gpa').value,
+                phone: document.getElementById('phone').value,
+                residence: document.getElementById('residence').value,
+                skills: document.getElementById('skills').value.split(',').map(s => s.trim()).filter(s => s),
+                profileImage: `https://ui-avatars.com/api/?name=${encodeURIComponent(document.getElementById('firstName').value + ' ' + document.getElementById('lastName').value)}&background=1e3a8a&color=fff`
+            };
+
+            const result = await auth.registerStudent(studentData);
+
+            if (result.success) {
+                alert('Registration submitted successfully! Your account will be activated once verified by the university.');
+                window.location.href = 'index.html';
+            } else {
+                alert(result.message);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | StudentConnect</title>
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="sidebar-brand">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>StudentConnect</span>
+                </a>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item active">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="profile.html" class="menu-item">
+                    <i class="fas fa-user"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="jobs.html" class="menu-item">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Browse Jobs</span>
+                </a>
+                <a href="applications.html" class="menu-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span>My Applications</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-bell"></i>
+                    <span>Notifications</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <div class="topbar">
+                <div class="topbar-left">
+                    <h1>Dashboard</h1>
+                </div>
+                <div class="topbar-right">
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div id="user-info"></div>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Welcome Card -->
+                <div class="card">
+                    <div class="welcome-section">
+                        <div>
+                            <h2>Welcome back, <span id="userName">Student</span>!</h2>
+                            <p>Here's what's happening with your job search today</p>
+                        </div>
+                        <div class="verification-badge">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Verified Profile</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon primary">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalApplications">5</h3>
+                            <p>Total Applications</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon success">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="profileViews">24</h3>
+                            <p>Profile Views</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon warning">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="pendingApplications">3</h3>
+                            <p>Pending</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon danger">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="shortlisted">2</h3>
+                            <p>Shortlisted</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Two Column Layout -->
+                <div class="grid-2">
+                    <!-- Recent Applications -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Recent Applications</h3>
+                            <a href="#" class="btn btn-sm btn-primary">View All</a>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Position</th>
+                                        <th>Company</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="applicationsTable">
+                                    <tr>
+                                        <td>Junior Web Developer</td>
+                                        <td>TechNova Solutions</td>
+                                        <td><span class="badge badge-warning">Pending</span></td>
+                                        <td>Feb 11, 2026</td>
+                                    </tr>
+                                    <tr>
+                                        <td>UI/UX Design Intern</td>
+                                        <td>TechNova Solutions</td>
+                                        <td><span class="badge badge-success">Shortlisted</span></td>
+                                        <td>Feb 10, 2026</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Data Entry Clerk</td>
+                                        <td>Global Finance Ltd</td>
+                                        <td><span class="badge badge-warning">Pending</span></td>
+                                        <td>Feb 9, 2026</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Recommended Jobs -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Recommended Jobs</h3>
+                            <a href="#" class="btn btn-sm btn-secondary">Browse All</a>
+                        </div>
+                        <div class="job-list" id="recommendedJobs">
+                            <div class="job-item">
+                                <div class="job-header">
+                                    <h4>Software Developer Intern</h4>
+                                    <span class="badge badge-primary">New</span>
+                                </div>
+                                <p class="job-company">
+                                    <i class="fas fa-building"></i> Tech Innovations Ltd
+                                </p>
+                                <p class="job-location">
+                                    <i class="fas fa-map-marker-alt"></i> Accra, Ghana
+                                </p>
+                                <div class="job-footer">
+                                    <span class="job-type">Internship</span>
+                                    <button class="btn btn-sm btn-primary">Apply Now</button>
+                                </div>
+                            </div>
+                            <div class="job-item">
+                                <div class="job-header">
+                                    <h4>Frontend Developer</h4>
+                                    <span class="badge badge-success">Match</span>
+                                </div>
+                                <p class="job-company">
+                                    <i class="fas fa-building"></i> Digital Solutions GH
+                                </p>
+                                <p class="job-location">
+                                    <i class="fas fa-map-marker-alt"></i> Kumasi, Ghana
+                                </p>
+                                <div class="job-footer">
+                                    <span class="job-type">Full-time</span>
+                                    <button class="btn btn-sm btn-primary">Apply Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Completion -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Complete Your Profile</h3>
+                        <span class="badge badge-warning">75% Complete</span>
+                    </div>
+                    <div class="progress-section">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%"></div>
+                        </div>
+                        <div class="profile-tasks">
+                            <div class="task-item completed">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Add basic information</span>
+                            </div>
+                            <div class="task-item completed">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Add skills and certifications</span>
+                            </div>
+                            <div class="task-item">
+                                <i class="fas fa-circle"></i>
+                                <span>Upload resume</span>
+                            </div>
+                            <div class="task-item">
+                                <i class="fas fa-circle"></i>
+                                <span>Add work experience</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../assets/js/auth.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Require authentication
+        auth.requireAuth('student');
+
+        // Display user name
+        if (auth.currentUser) {
+            document.getElementById('userName').textContent = auth.currentUser.name;
+        }
+
+        // Load dashboard data
+        async function loadDashboardData() {
+            try {
+                const response = await fetch('../database/data.json');
+                const data = await response.json();
+                
+                // Update stats based on user data
+                // This would be dynamic in a real application
+                
+            } catch (error) {
+                console.error('Error loading dashboard data:', error);
+            }
+        }
+
+        loadDashboardData();
+    </script>
+</body>
+</html>

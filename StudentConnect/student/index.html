@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - Login | StudentConnect</title>
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-left">
+            <div class="auth-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <h2>StudentConnect</h2>
+            </div>
+            <h1>Student Portal</h1>
+            <p>Access your verified profile and explore career opportunities</p>
+            <div class="auth-features">
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>University-Verified Profile</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Browse Job Opportunities</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Direct Employer Connection</span>
+                </div>
+            </div>
+        </div>
+        <div class="auth-right">
+            <div class="auth-card">
+                <h2>Welcome Back</h2>
+                <p class="auth-subtitle">Login to your student account</p>
+                
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="email">University Email</label>
+                        <input type="email" id="email" class="form-control" placeholder="your.email@university.edu" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="#" class="forgot-link">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+
+                <div class="auth-divider">
+                    <span>Don't have an account?</span>
+                </div>
+
+                <a href="register.html" class="btn btn-outline btn-block">
+                    <i class="fas fa-user-plus"></i> Sign Up as Student
+                </a>
+
+                <div class="auth-footer">
+                    <a href="../index.html"><i class="fas fa-home"></i> Back to Home</a>
+                </div>
+            </div>
+
+            <!-- Demo Credentials -->
+            <div class="demo-credentials">
+                <p><strong>Demo Login:</strong></p>
+                <p>Email: john.doe@university.edu</p>
+                <p>Password: student123</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/auth.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            const result = await auth.login(email, password, 'student');
+            
+            if (result.success) {
+                if (result.user.status === 'verified') {
+                    window.location.href = 'dashboard.html';
+                } else {
+                    alert('Your account is pending verification by the university.');
+                }
+            } else {
+                alert(result.message);
+            }
+        });
+    </script>
+</body>
+</html>

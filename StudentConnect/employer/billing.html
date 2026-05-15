@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credits & Billing | StudentConnect</title>
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ── Credit wallet hero ── */
+        .wallet-hero {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            border-radius: 16px; padding: 2.5rem; color: #fff;
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2rem;
+        }
+        .wallet-hero h2 { color: #fff; margin: 0 0 .4rem; font-size: 1.3rem; font-weight: 600; opacity: .85; }
+        .wallet-balance { font-size: 4rem; font-weight: 800; line-height: 1; }
+        .wallet-balance span { font-size: 1.2rem; font-weight: 400; opacity: .75; }
+        .wallet-meta { display: flex; gap: 2rem; margin-top: 1rem; flex-wrap: wrap; }
+        .wallet-meta-item { display: flex; align-items: center; gap: .5rem; font-size: .9rem; opacity: .9; }
+        .uni-split-note {
+            background: rgba(255,255,255,.15); border-radius: 10px;
+            padding: 1rem 1.5rem; font-size: .9rem; text-align: center;
+        }
+        .uni-split-note strong { font-size: 1.4rem; display: block; }
+
+        /* ── Section tabs ── */
+        .section-tab {
+            flex: 1; padding: 1rem; background: none; border: none;
+            font-weight: 600; color: var(--text-secondary); cursor: pointer;
+            transition: all .3s; border-bottom: 3px solid transparent;
+        }
+        .section-tab.active { color: var(--primary-color); border-bottom-color: var(--primary-color); }
+        .section-tab:hover  { color: var(--primary-color); }
+
+        /* ── Credit bundle cards ── */
+        .bundle-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+        .bundle-card {
+            border: 2px solid var(--border-color); border-radius: 14px;
+            padding: 2rem 1.5rem; text-align: center; position: relative;
+            transition: all .3s; cursor: pointer; background: #fff;
+        }
+        .bundle-card:hover { border-color: var(--primary-color); transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+        .bundle-card.popular { border-color: var(--primary-color); }
+        .bundle-popular-tag {
+            position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: #fff; font-size: .75rem; font-weight: 700;
+            padding: .3rem 1rem; border-radius: 50px; white-space: nowrap;
+        }
+        .bundle-credits { font-size: 3rem; font-weight: 800; color: var(--primary-color); line-height: 1; }
+        .bundle-credits span { font-size: 1rem; font-weight: 400; color: var(--text-secondary); }
+        .bundle-price { font-size: 1.5rem; font-weight: 700; margin: .5rem 0 .25rem; }
+        .bundle-cpp { font-size: .8rem; color: var(--text-secondary); margin-bottom: 1.25rem; }
+        .bundle-actions-list { list-style: none; text-align: left; margin-bottom: 1.5rem; font-size: .875rem; }
+        .bundle-actions-list li { padding: .35rem 0; display: flex; align-items: center; gap: .6rem; }
+        .bundle-actions-list li i { color: var(--success-color); flex-shrink: 0; }
+        .bundle-buy-btn {
+            width: 100%; padding: .75rem; border: 2px solid var(--primary-color);
+            border-radius: 8px; background: transparent; color: var(--primary-color);
+            font-weight: 700; cursor: pointer; transition: all .3s; font-size: .95rem;
+        }
+        .bundle-buy-btn:hover, .bundle-card.popular .bundle-buy-btn {
+            background: var(--primary-color); color: #fff;
+        }
+
+        /* ── Credit action costs ── */
+        .action-cost-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+        .action-cost-card {
+            display: flex; align-items: center; gap: 1rem;
+            padding: 1.25rem; background: var(--light-color);
+            border-radius: 10px; border: 1px solid var(--border-color);
+        }
+        .action-cost-icon {
+            width: 48px; height: 48px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem; color: #fff; flex-shrink: 0;
+        }
+        .action-cost-info { flex: 1; }
+        .action-cost-info h4 { margin: 0 0 .2rem; font-size: .95rem; }
+        .action-cost-info p  { margin: 0; font-size: .8rem; color: var(--text-secondary); }
+        .credit-cost-badge {
+            background: var(--primary-color); color: #fff;
+            padding: .35rem .8rem; border-radius: 50px;
+            font-size: .85rem; font-weight: 700; white-space: nowrap;
+        }
+
+        /* ── Spend history ── */
+        .spend-action-icon { width: 32px; height: 32px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: .85rem; color: #fff; }
+        .credit-debit  { color: var(--danger-color); font-weight: 700; }
+        .credit-credit { color: var(--success-color); font-weight: 700; }
+
+        /* ── Payment methods ── */
+        .pay-method-card {
+            display: flex; align-items: center; gap: 1rem;
+            padding: 1.25rem; border: 2px solid var(--border-color);
+            border-radius: 10px; margin-bottom: 1rem; transition: border-color .3s;
+        }
+        .pay-method-card.active { border-color: var(--primary-color); }
+        .pay-icon { width: 48px; height: 32px; background: var(--light-color); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+        .pay-details { flex: 1; }
+        .pay-details p { margin: 0; font-size: .85rem; color: var(--text-secondary); }
+
+        /* ── Revenue split explainer ── */
+        .split-explainer { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+        .split-bar-wrap { flex: 1; min-width: 260px; }
+        .split-bar { height: 28px; border-radius: 8px; overflow: hidden; display: flex; margin: .75rem 0; }
+        .split-bar-grad { width: 70%; background: linear-gradient(90deg, #1e3a8a, #3b82f6); display: flex; align-items: center; justify-content: center; color: #fff; font-size: .8rem; font-weight: 700; }
+        .split-bar-uni  { width: 30%; background: linear-gradient(90deg, #f59e0b, #d97706); display: flex; align-items: center; justify-content: center; color: #fff; font-size: .8rem; font-weight: 700; }
+        .split-legend { display: flex; gap: 1.5rem; font-size: .85rem; }
+        .split-legend-item { display: flex; align-items: center; gap: .5rem; }
+        .split-dot { width: 12px; height: 12px; border-radius: 50%; }
+        .split-insight { flex: 1; min-width: 260px; background: var(--light-color); border-radius: 12px; padding: 1.5rem; }
+        .split-insight h4 { margin: 0 0 .75rem; color: var(--primary-color); }
+        .split-insight p  { margin: 0; font-size: .9rem; color: var(--text-secondary); line-height: 1.6; }
+    </style>
+</head>
+<body>
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <a href="../index.html" class="sidebar-brand">
+                <i class="fas fa-briefcase"></i><span>StudentConnect</span>
+            </a>
+        </div>
+        <nav class="sidebar-menu">
+            <a href="dashboard.html" class="menu-item"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a>
+            <a href="#" class="menu-item"><i class="fas fa-plus-circle"></i><span>Post Job</span></a>
+            <a href="#" class="menu-item"><i class="fas fa-briefcase"></i><span>My Jobs</span></a>
+            <a href="#" class="menu-item"><i class="fas fa-users"></i><span>Browse Students</span></a>
+            <a href="#" class="menu-item"><i class="fas fa-file-alt"></i><span>Applications</span></a>
+            <a href="#" class="menu-item"><i class="fas fa-star"></i><span>Shortlisted</span></a>
+            <a href="#" class="menu-item"><i class="fas fa-building"></i><span>Company Profile</span></a>
+            <a href="billing.html" class="menu-item active"><i class="fas fa-coins"></i><span>Credits &amp; Billing</span></a>
+            <a href="#" class="menu-item"><i class="fas fa-cog"></i><span>Settings</span></a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <div class="topbar">
+            <div class="topbar-left"><h1>Credits &amp; Billing</h1></div>
+            <div class="topbar-right">
+                <button class="notification-btn"><i class="fas fa-bell"></i><span class="notification-badge">5</span></button>
+                <div id="user-info"></div>
+            </div>
+        </div>
+
+        <div class="content">
+
+            <!-- Credit Wallet Hero -->
+            <div class="wallet-hero">
+                <div>
+                    <h2>Your Credit Balance</h2>
+                    <div class="wallet-balance" id="walletBalance">7 <span>credits remaining</span></div>
+                    <div class="wallet-meta">
+                        <div class="wallet-meta-item"><i class="fas fa-eye"></i> 3 profile views used</div>
+                        <div class="wallet-meta-item"><i class="fas fa-calendar-check"></i> 2 interview requests sent</div>
+                        <div class="wallet-meta-item"><i class="fas fa-clock"></i> Credits never expire</div>
+                    </div>
+                </div>
+                <div class="uni-split-note">
+                    <strong>70 / 30</strong>
+                    Revenue Split<br>
+                    <small style="opacity:.8;">GradDirect 70% · University 30%</small>
+                </div>
+            </div>
+
+            <!-- Low balance warning -->
+            <div id="lowBalanceAlert" class="card" style="background:#fef3c7;border-left:4px solid #f59e0b;display:none;">
+                <div style="display:flex;align-items:center;gap:1rem;">
+                    <i class="fas fa-exclamation-triangle" style="font-size:1.5rem;color:#f59e0b;"></i>
+                    <div>
+                        <strong style="color:#92400e;">Running low on credits.</strong>
+                        <span style="color:#78350f;"> Top up now to keep browsing verified candidates without interruption.</span>
+                    </div>
+                    <button class="btn btn-warning btn-sm" onclick="showSection('buy')" style="margin-left:auto;white-space:nowrap;">Buy Credits</button>
+                </div>
+            </div>
+
+            <!-- Section Tabs -->
+            <div class="card" style="padding:0;overflow:hidden;margin-bottom:1.5rem;">
+                <div style="display:flex;border-bottom:2px solid var(--border-color);">
+                    <button class="section-tab active" onclick="showSection('buy')"     id="tab-buy">Buy Credits</button>
+                    <button class="section-tab"        onclick="showSection('costs')"   id="tab-costs">What Credits Buy</button>
+                    <button class="section-tab"        onclick="showSection('history')" id="tab-history">Spend History</button>
+                    <button class="section-tab"        onclick="showSection('payment')" id="tab-payment">Payment Methods</button>
+                    <button class="section-tab"        onclick="showSection('split')"   id="tab-split">Revenue Split</button>
+                </div>
+            </div>
+
+            <!-- ── BUY CREDITS ── -->
+            <div id="section-buy">
+                <div class="card" style="background:#eff6ff;border:1px solid #bfdbfe;margin-bottom:1.5rem;">
+                    <p style="margin:0;color:#1e40af;font-size:.95rem;">
+                        <i class="fas fa-info-circle" style="margin-right:.5rem;"></i>
+                        Credits are prepaid — no subscription, no commitment. Buy once, spend when you need to.
+                        Unused credits <strong>never expire</strong> and roll over indefinitely.
+                    </p>
+                </div>
+                <div class="bundle-grid">
+                    <!-- Starter -->
+                    <div class="bundle-card" onclick="buyBundle('starter')">
+                        <div class="bundle-credits">1 <span>credit</span></div>
+                        <div class="bundle-price">$49</div>
+                        <div class="bundle-cpp">$49 per credit</div>
+                        <ul class="bundle-actions-list">
+                            <li><i class="fas fa-check"></i> 1 full student profile view</li>
+                            <li><i class="fas fa-check"></i> CV &amp; academic record access</li>
+                            <li><i class="fas fa-check"></i> No commitment required</li>
+                        </ul>
+                        <button class="bundle-buy-btn">Buy Starter</button>
+                    </div>
+                    <!-- Growth — popular -->
+                    <div class="bundle-card popular" onclick="buyBundle('growth')">
+                        <div class="bundle-popular-tag">Most Popular</div>
+                        <div class="bundle-credits">3 <span>credits</span></div>
+                        <div class="bundle-price">$129</div>
+                        <div class="bundle-cpp">$43 per credit — save 12%</div>
+                        <ul class="bundle-actions-list">
+                            <li><i class="fas fa-check"></i> 3 profile views <em>or</em></li>
+                            <li><i class="fas fa-check"></i> 1 interview request (3 credits)</li>
+                            <li><i class="fas fa-check"></i> Mix &amp; match actions freely</li>
+                        </ul>
+                        <button class="bundle-buy-btn">Buy Growth</button>
+                    </div>
+                    <!-- Scale -->
+                    <div class="bundle-card" onclick="buyBundle('scale')">
+                        <div class="bundle-credits">10 <span>credits</span></div>
+                        <div class="bundle-price">$399</div>
+                        <div class="bundle-cpp">$39.90 per credit — save 19%</div>
+                        <ul class="bundle-actions-list">
+                            <li><i class="fas fa-check"></i> 10 profile views <em>or</em></li>
+                            <li><i class="fas fa-check"></i> 3 interview requests + extras</li>
+                            <li><i class="fas fa-check"></i> Best value for active hiring</li>
+                        </ul>
+                        <button class="bundle-buy-btn">Buy Scale</button>
+                    </div>
+                    <!-- Enterprise -->
+                    <div class="bundle-card" onclick="buyBundle('enterprise')">
+                        <div class="bundle-credits">50 <span>credits</span></div>
+                        <div class="bundle-price">$1,750</div>
+                        <div class="bundle-cpp">$35 per credit — save 29%</div>
+                        <ul class="bundle-actions-list">
+                            <li><i class="fas fa-check"></i> Full hiring campaign capacity</li>
+                            <li><i class="fas fa-check"></i> Dedicated account manager</li>
+                            <li><i class="fas fa-check"></i> Priority candidate matching</li>
+                        </ul>
+                        <button class="bundle-buy-btn">Buy Enterprise</button>
+                    </div>
+                </div>
+
+                <!-- Enterprise note -->
+                <div class="card" style="background:#f0fdf4;border:1px solid #bbf7d0;margin-top:1.5rem;">
+                    <p style="margin:0;color:#065f46;font-size:.9rem;">
+                        <i class="fas fa-lightbulb" style="margin-right:.5rem;color:#10b981;"></i>
+                        <strong>Why bulk credits make sense:</strong> A traditional recruiter charges 15–20% of first-year salary —
+                        roughly $10,500–$14,000 per hire for a $70k graduate. The Scale bundle at $399 gives you
+                        access to 10 pre-vetted, university-verified candidates. That's a 96% cost reduction per hire.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ── WHAT CREDITS BUY ── -->
+            <div id="section-costs" style="display:none;">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Credit Cost per Action</h3>
+                        <span class="badge badge-primary">Prepaid · No hidden fees</span>
+                    </div>
+                    <div class="action-cost-grid">
+                        <div class="action-cost-card">
+                            <div class="action-cost-icon" style="background:linear-gradient(135deg,#1e3a8a,#3b82f6);">
+                                <i class="fas fa-id-card"></i>
+                            </div>
+                            <div class="action-cost-info">
+                                <h4>View Student Profile</h4>
+                                <p>Full academic record, GPA, CV, skills &amp; references</p>
+                            </div>
+                            <span class="credit-cost-badge">1 credit</span>
+                        </div>
+                        <div class="action-cost-card">
+                            <div class="action-cost-icon" style="background:linear-gradient(135deg,#10b981,#059669);">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="action-cost-info">
+                                <h4>Request Interview</h4>
+                                <p>Send a verified interview invitation directly to the student</p>
+                            </div>
+                            <span class="credit-cost-badge">3 credits</span>
+                        </div>
+                        <div class="action-cost-card">
+                            <div class="action-cost-icon" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="action-cost-info">
+                                <h4>Featured Job Listing</h4>
+                                <p>Pin your job to the top of student search results for 7 days</p>
+                            </div>
+                            <span class="credit-cost-badge">2 credits</span>
+                        </div>
+                        <div class="action-cost-card">
+                            <div class="action-cost-icon" style="background:linear-gradient(135deg,#f59e0b,#d97706);">
+                                <i class="fas fa-bullhorn"></i>
+                            </div>
+                            <div class="action-cost-info">
+                                <h4>Campus Campaign</h4>
+                                <p>Targeted promotion to students at a specific university</p>
+                            </div>
+                            <span class="credit-cost-badge">5 credits</span>
+                        </div>
+                        <div class="action-cost-card">
+                            <div class="action-cost-icon" style="background:linear-gradient(135deg,#ef4444,#dc2626);">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <div class="action-cost-info">
+                                <h4>Talent Analytics Report</h4>
+                                <p>GPA benchmarks, graduation trends &amp; hiring dashboards</p>
+                            </div>
+                            <span class="credit-cost-badge">4 credits</span>
+                        </div>
+                        <div class="action-cost-card">
+                            <div class="action-cost-icon" style="background:linear-gradient(135deg,#0891b2,#06b6d4);">
+                                <i class="fas fa-envelope-open-text"></i>
+                            </div>
+                            <div class="action-cost-info">
+                                <h4>Direct Message Student</h4>
+                                <p>Send a personalised message to a verified student</p>
+                            </div>
+                            <span class="credit-cost-badge">1 credit</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pricing trajectory note -->
+                <div class="card" style="background:#faf5ff;border:1px solid #e9d5ff;margin-top:1.5rem;">
+                    <h4 style="color:#7c3aed;margin-bottom:.75rem;"><i class="fas fa-road" style="margin-right:.5rem;"></i>Pricing Roadmap</h4>
+                    <p style="margin:0;color:#6b7280;font-size:.9rem;line-height:1.7;">
+                        Current credit pricing is intentionally set for early adoption. As the verified talent pool grows and
+                        institutional trust deepens, enterprise pricing will migrate toward <strong>$200–$500 per profile view</strong>
+                        and <strong>$800–$1,500 per interview request</strong> for high-volume accounts — still a fraction of
+                        traditional recruiter fees. SMB pricing will remain accessible.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ── SPEND HISTORY ── -->
+            <div id="section-history" style="display:none;">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Credit Transaction History</h3>
+                        <button class="btn btn-sm btn-secondary" onclick="exportHistory()">
+                            <i class="fas fa-download"></i> Export CSV
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Action</th>
+                                    <th>Detail</th>
+                                    <th>Credits</th>
+                                    <th>Balance After</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── PAYMENT METHODS ── -->
+            <div id="section-payment" style="display:none;">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Payment Methods</h3>
+                        <button class="btn btn-sm btn-primary" onclick="addPaymentMethod()">
+                            <i class="fas fa-plus"></i> Add Method
+                        </button>
+                    </div>
+                    <div class="pay-method-card active">
+                        <div class="pay-icon"><i class="fas fa-credit-card" style="color:#1e3a8a;"></i></div>
+                        <div class="pay-details">
+                            <strong>Visa ending in 4242</strong>
+                            <p>Expires 08/2028 &nbsp;•&nbsp; <span class="badge badge-success" style="font-size:.75rem;">Default</span></p>
+                        </div>
+                        <button class="btn btn-sm btn-secondary">Edit</button>
+                    </div>
+                    <div class="pay-method-card">
+                        <div class="pay-icon"><i class="fas fa-mobile-alt" style="color:#10b981;"></i></div>
+                        <div class="pay-details">
+                            <strong>MTN Mobile Money</strong>
+                            <p>+233 55 *** 4567</p>
+                        </div>
+                        <button class="btn btn-sm btn-secondary">Edit</button>
+                    </div>
+                    <div class="pay-method-card">
+                        <div class="pay-icon"><i class="fas fa-university" style="color:#f59e0b;"></i></div>
+                        <div class="pay-details">
+                            <strong>Bank Transfer — GCB Bank</strong>
+                            <p>Account ending 8901</p>
+                        </div>
+                        <button class="btn btn-sm btn-secondary">Edit</button>
+                    </div>
+                    <div class="card" style="background:#f0fdf4;border:1px solid #bbf7d0;margin-top:1rem;">
+                        <p style="margin:0;color:#065f46;font-size:.85rem;">
+                            <i class="fas fa-shield-alt" style="margin-right:.5rem;"></i>
+                            All payments are processed securely. Credits are added to your wallet instantly upon payment confirmation.
+                            In production this integrates with <strong>Stripe</strong> or <strong>Paystack</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── REVENUE SPLIT ── -->
+            <div id="section-split" style="display:none;">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">How the Revenue Split Works</h3>
+                    </div>
+                    <div class="split-explainer">
+                        <div class="split-bar-wrap">
+                            <p style="color:var(--text-secondary);font-size:.9rem;margin-bottom:.5rem;">
+                                Every credit transaction is split automatically:
+                            </p>
+                            <div class="split-bar">
+                                <div class="split-bar-grad">GradDirect 70%</div>
+                                <div class="split-bar-uni">Uni 30%</div>
+                            </div>
+                            <div class="split-legend">
+                                <div class="split-legend-item">
+                                    <div class="split-dot" style="background:#1e3a8a;"></div>
+                                    <span>GradDirect — 70% of every credit spent</span>
+                                </div>
+                                <div class="split-legend-item">
+                                    <div class="split-dot" style="background:#f59e0b;"></div>
+                                    <span>University — 30% per verified student hired</span>
+                                </div>
+                            </div>
+                            <div style="margin-top:1.5rem;">
+                                <table style="width:100%;font-size:.9rem;">
+                                    <thead><tr style="background:var(--light-color);">
+                                        <th style="padding:.75rem;text-align:left;">Bundle</th>
+                                        <th style="padding:.75rem;text-align:right;">Total Paid</th>
+                                        <th style="padding:.75rem;text-align:right;">GradDirect</th>
+                                        <th style="padding:.75rem;text-align:right;">University</th>
+                                    </tr></thead>
+                                    <tbody>
+                                        <tr><td style="padding:.75rem;">Starter (1 credit)</td><td style="padding:.75rem;text-align:right;">$49</td><td style="padding:.75rem;text-align:right;color:#1e3a8a;font-weight:700;">$34.30</td><td style="padding:.75rem;text-align:right;color:#d97706;font-weight:700;">$14.70</td></tr>
+                                        <tr style="background:var(--light-color);"><td style="padding:.75rem;">Growth (3 credits)</td><td style="padding:.75rem;text-align:right;">$129</td><td style="padding:.75rem;text-align:right;color:#1e3a8a;font-weight:700;">$90.30</td><td style="padding:.75rem;text-align:right;color:#d97706;font-weight:700;">$38.70</td></tr>
+                                        <tr><td style="padding:.75rem;">Scale (10 credits)</td><td style="padding:.75rem;text-align:right;">$399</td><td style="padding:.75rem;text-align:right;color:#1e3a8a;font-weight:700;">$279.30</td><td style="padding:.75rem;text-align:right;color:#d97706;font-weight:700;">$119.70</td></tr>
+                                        <tr style="background:var(--light-color);"><td style="padding:.75rem;">Enterprise (50 credits)</td><td style="padding:.75rem;text-align:right;">$1,750</td><td style="padding:.75rem;text-align:right;color:#1e3a8a;font-weight:700;">$1,225</td><td style="padding:.75rem;text-align:right;color:#d97706;font-weight:700;">$525</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="split-insight">
+                            <h4>Why 30% to the University?</h4>
+                            <p>
+                                The university share isn't a cost — it's the price of the moat.
+                                Without institutional verification, GradDirect is just another job board.
+                                The 30% buys the data infrastructure, credentialing trust, and the
+                                verified talent pipeline that makes every profile on this platform
+                                worth paying for in the first place.
+                            </p>
+                            <br>
+                            <h4>The Float Advantage</h4>
+                            <p>
+                                Credits are collected upfront. If your company buys 50 credits in January
+                                but uses 30 by March, GradDirect holds the float on the remaining 20.
+                                This is the same structural advantage that gift card businesses and
+                                SaaS prepaid plans exploit — revenue recognised before service is delivered.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /content -->
+    </main>
+</div><!-- /dashboard-container -->
+
+<script src="../assets/js/auth.js"></script>
+<script>
+auth.requireAuth('employer');
+
+// ── State ──────────────────────────────────────────────────────────────────
+const CREDIT_KEY = 'employer_credits_' + (auth.currentUser?.id || 'demo');
+const HISTORY_KEY = 'credit_history_' + (auth.currentUser?.id || 'demo');
+
+const bundles = {
+    starter:    { label: 'Starter',    credits: 1,  price: 49    },
+    growth:     { label: 'Growth',     credits: 3,  price: 129   },
+    scale:      { label: 'Scale',      credits: 10, price: 399   },
+    enterprise: { label: 'Enterprise', credits: 50, price: 1750  }
+};
+
+function getCredits() {
+    return parseInt(localStorage.getItem(CREDIT_KEY) || '7');
+}
+function setCredits(n) {
+    localStorage.setItem(CREDIT_KEY, n);
+    document.getElementById('walletBalance').innerHTML =
+        n + ' <span>credits remaining</span>';
+    document.getElementById('lowBalanceAlert').style.display = n <= 2 ? 'flex' : 'none';
+}
+function getHistory() {
+    return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+}
+function addHistory(entry) {
+    const h = getHistory();
+    h.unshift(entry);
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(h));
+}
+
+// ── Seed demo history if empty ─────────────────────────────────────────────
+(function seedHistory() {
+    if (getHistory().length) return;
+    const seed = [
+        { date:'May 11, 2026', action:'Top-up',          detail:'Scale bundle (10 credits)', delta:+10, balance:17 },
+        { date:'May 9, 2026',  action:'Profile View',    detail:'John Doe — Computer Science', delta:-1, balance:7  },
+        { date:'May 8, 2026',  action:'Interview Request',detail:'Sarah Mensah — Business Admin', delta:-3, balance:8 },
+        { date:'May 5, 2026',  action:'Featured Listing', detail:'Junior Web Developer',      delta:-2, balance:11 },
+        { date:'Apr 30, 2026', action:'Top-up',           detail:'Growth bundle (3 credits)', delta:+3,  balance:13 },
+        { date:'Apr 28, 2026', action:'Profile View',     detail:'Emmanuel Osei — Graphic Design', delta:-1, balance:10 },
+        { date:'Apr 25, 2026', action:'Campus Campaign',  detail:'University of Ghana',       delta:-5, balance:11 },
+    ];
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(seed));
+})();
+
+// ── Buy bundle ─────────────────────────────────────────────────────────────
+function buyBundle(key) {
+    const b = bundles[key];
+    if (!confirm(`Purchase the ${b.label} bundle — ${b.credits} credit${b.credits > 1 ? 's' : ''} for $${b.price.toLocaleString()}?\n\nPayment will be charged to your default payment method.`)) return;
+
+    const newBalance = getCredits() + b.credits;
+    setCredits(newBalance);
+    addHistory({
+        date: new Date().toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric' }),
+        action: 'Top-up',
+        detail: `${b.label} bundle (${b.credits} credits)`,
+        delta: +b.credits,
+        balance: newBalance
+    });
+    alert(`✓ ${b.credits} credit${b.credits > 1 ? 's' : ''} added to your wallet. New balance: ${newBalance} credits.`);
+}
+
+// ── Section tabs ───────────────────────────────────────────────────────────
+function showSection(name) {
+    ['buy','costs','history','payment','split'].forEach(s => {
+        document.getElementById('section-' + s).style.display = s === name ? 'block' : 'none';
+        document.getElementById('tab-' + s).classList.toggle('active', s === name);
+    });
+    if (name === 'history') renderHistory();
+}
+
+// ── Render history table ───────────────────────────────────────────────────
+function renderHistory() {
+    const rows = getHistory().map(h => {
+        const isTopup = h.delta > 0;
+        const iconBg  = isTopup ? '#10b981' : '#1e3a8a';
+        const icon    = isTopup ? 'fa-plus' : 'fa-minus';
+        return `<tr>
+            <td>${h.date}</td>
+            <td>
+                <span class="spend-action-icon" style="background:${iconBg};">
+                    <i class="fas ${icon}"></i>
+                </span>
+                &nbsp;${h.action}
+            </td>
+            <td style="color:var(--text-secondary);font-size:.9rem;">${h.detail}</td>
+            <td class="${isTopup ? 'credit-credit' : 'credit-debit'}">
+                ${isTopup ? '+' : ''}${h.delta} cr
+            </td>
+            <td>${h.balance} cr</td>
+        </tr>`;
+    }).join('');
+    document.getElementById('historyBody').innerHTML = rows ||
+        '<tr><td colspan="5" style="text-align:center;color:var(--text-secondary);padding:2rem;">No transactions yet.</td></tr>';
+}
+
+function exportHistory() {
+    alert('CSV export would download here in production.');
+}
+
+function addPaymentMethod() {
+    alert('Payment method form opens here — Stripe / Paystack integration in production.');
+}
+
+// ── Init ───────────────────────────────────────────────────────────────────
+setCredits(getCredits());
+</script>
+</body>
+</html>

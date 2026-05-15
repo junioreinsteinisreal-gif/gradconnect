@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employer Dashboard | StudentConnect</title>
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="sidebar-brand">
+                    <i class="fas fa-briefcase"></i>
+                    <span>StudentConnect</span>
+                </a>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item active">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Post Job</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-briefcase"></i>
+                    <span>My Jobs</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-users"></i>
+                    <span>Browse Students</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Applications</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-star"></i>
+                    <span>Shortlisted</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-building"></i>
+                    <span>Company Profile</span>
+                </a>
+                <a href="billing.html" class="menu-item">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Billing</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <div class="topbar">
+                <div class="topbar-left">
+                    <h1>Dashboard</h1>
+                </div>
+                <div class="topbar-right">
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">5</span>
+                    </button>
+                    <div id="user-info"></div>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Welcome Card -->
+                <div class="card">
+                    <h2>Welcome, <span id="companyName">Company</span>!</h2>
+                    <p>Manage your job postings and find the best talent</p>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon primary">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>3</h3>
+                            <p>Active Jobs</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon success">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>46</h3>
+                            <p>Total Applications</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon warning">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>12</h3>
+                            <p>Shortlisted</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon danger">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>234</h3>
+                            <p>Profile Views</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Two Column Layout -->
+                <div class="grid-2">
+                    <!-- Active Jobs -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Active Job Postings</h3>
+                            <a href="#" class="btn btn-sm btn-success">Post New Job</a>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Position</th>
+                                        <th>Applications</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Junior Web Developer</td>
+                                        <td>15</td>
+                                        <td><span class="badge badge-success">Active</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-primary">View</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>UI/UX Design Intern</td>
+                                        <td>8</td>
+                                        <td><span class="badge badge-success">Active</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-primary">View</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Data Entry Clerk</td>
+                                        <td>23</td>
+                                        <td><span class="badge badge-success">Active</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-primary">View</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Recent Applications -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Recent Applications</h3>
+                            <a href="#" class="btn btn-sm btn-secondary">View All</a>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Candidate</th>
+                                        <th>Position</th>
+                                        <th>Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>John Doe</td>
+                                        <td>Web Developer</td>
+                                        <td>Feb 11</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-success">Review</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Sarah Mensah</td>
+                                        <td>UI/UX Intern</td>
+                                        <td>Feb 10</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-success">Review</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Emmanuel Osei</td>
+                                        <td>Data Entry</td>
+                                        <td>Feb 9</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-success">Review</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shortlisted Candidates -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Shortlisted Candidates</h3>
+                        <span class="badge badge-warning">12 Candidates</span>
+                    </div>
+                    <div class="candidate-grid">
+                        <div class="candidate-card">
+                            <img src="https://ui-avatars.com/api/?name=John+Doe&background=1e3a8a&color=fff" alt="John Doe">
+                            <h4>John Doe</h4>
+                            <p>Computer Science • GPA: 3.8</p>
+                            <div class="candidate-skills">
+                                <span class="skill-tag">JavaScript</span>
+                                <span class="skill-tag">React</span>
+                                <span class="skill-tag">Node.js</span>
+                            </div>
+                            <button class="btn btn-sm btn-primary btn-block">View Profile</button>
+                        </div>
+                        <div class="candidate-card">
+                            <img src="https://ui-avatars.com/api/?name=Sarah+Mensah&background=3b82f6&color=fff" alt="Sarah Mensah">
+                            <h4>Sarah Mensah</h4>
+                            <p>Business Admin • GPA: 3.6</p>
+                            <div class="candidate-skills">
+                                <span class="skill-tag">Excel</span>
+                                <span class="skill-tag">Accounting</span>
+                            </div>
+                            <button class="btn btn-sm btn-primary btn-block">View Profile</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../assets/js/auth.js"></script>
+    <script src="script.js"></script>
+    <script>
+        auth.requireAuth('employer');
+        if (auth.currentUser) {
+            document.getElementById('companyName').textContent = auth.currentUser.companyName;
+        }
+    </script>
+</body>
+</html>

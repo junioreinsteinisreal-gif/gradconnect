@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Admin Portal - Login | StudentConnect</title>
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-left admin-theme">
+            <div class="auth-brand">
+                <i class="fas fa-university"></i>
+                <h2>StudentConnect</h2>
+            </div>
+            <h1>University Admin</h1>
+            <p>Manage and verify students and employers</p>
+            <div class="auth-features">
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Verify Student Profiles</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Approve Employers</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Monitor Platform Activity</span>
+                </div>
+            </div>
+        </div>
+        <div class="auth-right">
+            <div class="auth-card">
+                <h2>Admin Login</h2>
+                <p class="auth-subtitle">Access university administration panel</p>
+                
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="email">University Email</label>
+                        <input type="email" id="email" class="form-control" placeholder="admin@university.edu" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="#" class="forgot-link">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="btn btn-admin btn-block">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+
+                <div class="auth-footer">
+                    <a href="../index.html"><i class="fas fa-home"></i> Back to Home</a>
+                </div>
+            </div>
+
+            <!-- Demo Credentials -->
+            <div class="demo-credentials admin-demo">
+                <p><strong>Demo Login:</strong></p>
+                <p>Email: admin@university.edu</p>
+                <p>Password: admin123</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/auth.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            const result = await auth.login(email, password, 'admin');
+            
+            if (result.success) {
+                window.location.href = 'dashboard.html';
+            } else {
+                alert(result.message);
+            }
+        });
+    </script>
+</body>
+</html>

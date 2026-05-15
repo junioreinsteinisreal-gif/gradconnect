@@ -1,0 +1,244 @@
+{
+  "users": {
+    "students": [
+      {
+        "id": "STU-001",
+        "email": "john.doe@university.edu",
+        "password": "student123",
+        "name": "John Doe",
+        "university": "University of Ghana",
+        "major": "Computer Science",
+        "level": "Level 400",
+        "gpa": "3.8",
+        "phone": "+233 55 123 4567",
+        "residence": "Accra, Ghana",
+        "skills": ["JavaScript", "Python", "React", "Node.js"],
+        "certifications": ["AWS Cloud Practitioner", "Google IT Support"],
+        "status": "verified",
+        "profileImage": "https://ui-avatars.com/api/?name=John+Doe&background=1e3a8a&color=fff",
+        "bio": "Passionate software developer with strong problem-solving skills",
+        "experience": [
+          {
+            "company": "Tech Startup GH",
+            "role": "Intern Developer",
+            "duration": "3 months",
+            "verified": true
+          }
+        ],
+        "references": [
+          {
+            "name": "Dr. A. Mensah",
+            "position": "Senior Lecturer",
+            "contact": "verified"
+          }
+        ]
+      },
+      {
+        "id": "STU-002",
+        "email": "sarah.mensah@university.edu",
+        "password": "student123",
+        "name": "Sarah Mensah",
+        "university": "University of Ghana",
+        "major": "Business Administration",
+        "level": "Level 300",
+        "gpa": "3.6",
+        "phone": "+233 55 234 5678",
+        "residence": "Kumasi, Ghana",
+        "skills": ["Accounting", "Excel", "Public Speaking", "Project Management"],
+        "certifications": ["QuickBooks Certified", "Microsoft Excel Expert"],
+        "status": "verified",
+        "profileImage": "https://ui-avatars.com/api/?name=Sarah+Mensah&background=3b82f6&color=fff",
+        "bio": "Detail-oriented business professional with leadership experience",
+        "experience": [
+          {
+            "company": "Finance Corp",
+            "role": "Assistant",
+            "duration": "6 months",
+            "verified": true
+          }
+        ],
+        "references": [
+          {
+            "name": "Prof. K. Ansah",
+            "position": "Professor",
+            "contact": "verified"
+          }
+        ]
+      }
+    ],
+    "employers": [
+      {
+        "id": "EMP-001",
+        "email": "hr@technova.com",
+        "password": "employer123",
+        "companyName": "TechNova Solutions",
+        "industry": "Technology",
+        "location": "East Legon, Accra",
+        "phone": "+233 20 000 0000",
+        "website": "www.technova.com",
+        "status": "approved",
+        "logo": "https://ui-avatars.com/api/?name=TechNova&background=10b981&color=fff",
+        "description": "Leading technology solutions provider in West Africa",
+        "companySize": "50-200 employees"
+      },
+      {
+        "id": "EMP-002",
+        "email": "jobs@globalfinance.gh",
+        "password": "employer123",
+        "companyName": "Global Finance Ltd",
+        "industry": "Finance",
+        "location": "Osu, Accra",
+        "phone": "+233 30 123 4567",
+        "website": "www.globalfinance.gh",
+        "status": "approved",
+        "logo": "https://ui-avatars.com/api/?name=Global+Finance&background=f59e0b&color=fff",
+        "description": "Premier financial services company",
+        "companySize": "200-500 employees"
+      }
+    ],
+    "admins": [
+      {
+        "id": "ADM-001",
+        "email": "admin@university.edu",
+        "password": "admin123",
+        "name": "Dr. James Kwame",
+        "university": "University of Ghana",
+        "department": "Registry",
+        "role": "University Administrator"
+      }
+    ]
+  },
+  "jobs": [
+    {
+      "id": "JOB-001",
+      "employerId": "EMP-001",
+      "companyName": "TechNova Solutions",
+      "title": "Junior Web Developer",
+      "type": "Internship",
+      "location": "East Legon, Accra",
+      "salary": "GHS 2,000 - 3,000",
+      "description": "We are looking for a passionate junior web developer to join our team",
+      "requirements": [
+        "HTML, CSS, JavaScript proficiency",
+        "Basic understanding of React",
+        "GPA above 3.0",
+        "Strong problem-solving skills"
+      ],
+      "responsibilities": [
+        "Develop and maintain web applications",
+        "Collaborate with design team",
+        "Write clean, maintainable code"
+      ],
+      "postedDate": "2026-02-10",
+      "deadline": "2026-03-10",
+      "status": "active",
+      "applicants": 15
+    },
+    {
+      "id": "JOB-002",
+      "employerId": "EMP-002",
+      "companyName": "Global Finance Ltd",
+      "title": "Data Entry Clerk",
+      "type": "Part-time",
+      "location": "Osu, Accra",
+      "salary": "GHS 1,500 - 2,000",
+      "description": "Seeking detail-oriented individual for data entry position",
+      "requirements": [
+        "Excel proficiency",
+        "Attention to detail",
+        "Good typing speed",
+        "Business or related field"
+      ],
+      "responsibilities": [
+        "Enter and update data in systems",
+        "Maintain data accuracy",
+        "Generate reports"
+      ],
+      "postedDate": "2026-02-12",
+      "deadline": "2026-03-12",
+      "status": "active",
+      "applicants": 23
+    },
+    {
+      "id": "JOB-003",
+      "employerId": "EMP-001",
+      "companyName": "TechNova Solutions",
+      "title": "UI/UX Design Intern",
+      "type": "Internship",
+      "location": "Remote / Hybrid",
+      "salary": "GHS 1,800 - 2,500",
+      "description": "Creative design intern needed for exciting projects",
+      "requirements": [
+        "Figma or Adobe XD experience",
+        "Portfolio required",
+        "Understanding of user-centered design",
+        "Creative thinking"
+      ],
+      "responsibilities": [
+        "Create wireframes and prototypes",
+        "Conduct user research",
+        "Design user interfaces"
+      ],
+      "postedDate": "2026-02-14",
+      "deadline": "2026-03-14",
+      "status": "active",
+      "applicants": 8
+    }
+  ],
+  "applications": [
+    {
+      "id": "APP-001",
+      "jobId": "JOB-001",
+      "studentId": "STU-001",
+      "studentName": "John Doe",
+      "appliedDate": "2026-02-11",
+      "status": "pending",
+      "coverLetter": "I am very interested in this position...",
+      "resume": "resume-john-doe.pdf"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "NOT-001",
+      "userId": "STU-001",
+      "type": "application",
+      "message": "Your application for Junior Web Developer has been received",
+      "date": "2026-02-11",
+      "read": false
+    },
+    {
+      "id": "NOT-002",
+      "userId": "EMP-001",
+      "type": "application",
+      "message": "New application received for Junior Web Developer position",
+      "date": "2026-02-11",
+      "read": false
+    }
+  ],
+  "pendingApprovals": {
+    "students": [
+      {
+        "id": "STU-003",
+        "name": "Emmanuel Osei",
+        "email": "emmanuel.osei@university.edu",
+        "university": "University of Ghana",
+        "major": "Graphic Design",
+        "level": "Level 200",
+        "gpa": "3.4",
+        "status": "pending",
+        "submittedDate": "2026-02-15"
+      }
+    ],
+    "employers": [
+      {
+        "id": "EMP-003",
+        "companyName": "Creative Minds Agency",
+        "email": "hello@creativeminds.com",
+        "industry": "Marketing",
+        "location": "Tema, Ghana",
+        "status": "pending",
+        "submittedDate": "2026-02-14"
+      }
+    ]
+  }
+}
